@@ -554,6 +554,7 @@ export function Web3StackDeck({
               )}
             />
           ))}
+          </div>
         </div>
       )}
     </div>

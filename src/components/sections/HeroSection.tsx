@@ -1,4 +1,4 @@
-import type { ReactNode } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
