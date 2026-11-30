@@ -84,11 +84,17 @@ export function PrinciplesSection({ className }: { className?: string }) {
               >
                 <article className="group h-full flex flex-col justify-between rounded-2xl border border-[#30332B] bg-[#20221E] p-7 sm:p-8 transition-all duration-300 hover:border-[#C4F55C]/60 hover:bg-[#282B25] hover:shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_20px_rgba(196,245,92,0.1)]">
                   <div>
-                    {/* Top Number & Badge */}
+                    {/* Top Number & Badge with Autonomous Rotating Beacon */}
                     <div className="flex items-center justify-between border-b border-[#30332B] pb-4">
-                      <span className="font-mono text-xs font-semibold tracking-[0.16em] text-[#C4F55C]">
-                        {principle.badge}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C4F55C] opacity-75" />
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C4F55C]" />
+                        </span>
+                        <span className="font-mono text-xs font-semibold tracking-[0.16em] text-[#C4F55C]">
+                          {principle.badge}
+                        </span>
+                      </div>
                       <span className="font-mono text-xs text-[#7E8375] font-semibold bg-[#10110F] px-2 py-0.5 rounded border border-[#30332B]">
                         {principle.number}
                       </span>

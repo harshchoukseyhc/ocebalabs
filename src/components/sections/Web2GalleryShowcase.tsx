@@ -434,17 +434,41 @@ export function Web2GalleryShowcase() {
                     />
                   )}
 
-                  {/* Header Badge & Metric */}
+                  {/* Autonomous Laser Scanline for Active Center Card */}
+                  {isCenter && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 h-10 bg-gradient-to-b from-transparent via-[#C4F55C]/12 to-transparent animate-laser-scan"
+                    />
+                  )}
+
+                  {/* Header Badge & Autonomous Pipeline Telemetry */}
                   <div className="flex items-center justify-between gap-4">
                     <span className="inline-flex items-center gap-2 rounded-md border border-[#30332B] bg-[#10110F] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#C4F55C]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#C4F55C]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#C4F55C] animate-ping" />
                       {item.badge}
                     </span>
 
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F5F5F0] bg-[#10110F] px-2.5 py-1 rounded border border-[#30332B]">
-                      <Zap className="h-3 w-3 text-[#C4F55C]" />
-                      {item.metrics.value}
-                    </span>
+                    {/* Live Dancing Throughput Bars */}
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-end gap-0.5 h-3.5 hidden xs:flex">
+                        {[0.5, 0.9, 0.4, 0.8, 1.0, 0.6].map((h, i) => (
+                          <span
+                            key={i}
+                            className="w-1 bg-[#C4F55C] rounded-t-sm"
+                            style={{
+                              height: `${h * 100}%`,
+                              animation: `barPulse 1.1s ease-in-out infinite alternate`,
+                              animationDelay: `${i * 0.15}s`,
+                            }}
+                          />
+                        ))}
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F5F5F0] bg-[#10110F] px-2.5 py-1 rounded border border-[#30332B]">
+                        <Zap className="h-3 w-3 text-[#C4F55C]" />
+                        {item.metrics.value}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Title & Description */}
@@ -549,14 +573,29 @@ export function Web2GalleryShowcase() {
                 <div>
                   <div className="flex items-center justify-between gap-4">
                     <span className="inline-flex items-center gap-2 rounded-md border border-[#30332B] bg-[#10110F] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#C4F55C]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#C4F55C]" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#C4F55C] animate-ping" />
                       {item.badge}
                     </span>
 
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F5F5F0] bg-[#10110F]/80 px-2.5 py-1 rounded border border-[#30332B]">
-                      <Zap className="h-3 w-3 text-[#C4F55C]" />
-                      {item.metrics.value}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <div className="flex items-end gap-0.5 h-3 hidden sm:flex">
+                        {[0.4, 0.9, 0.6, 1.0].map((h, i) => (
+                          <span
+                            key={i}
+                            className="w-1 bg-[#C4F55C] rounded-t-sm"
+                            style={{
+                              height: `${h * 100}%`,
+                              animation: `barPulse 1.3s ease-in-out infinite alternate`,
+                              animationDelay: `${i * 0.2}s`,
+                            }}
+                          />
+                        ))}
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#F5F5F0] bg-[#10110F]/80 px-2.5 py-1 rounded border border-[#30332B]">
+                        <Zap className="h-3 w-3 text-[#C4F55C]" />
+                        {item.metrics.value}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="mt-6">

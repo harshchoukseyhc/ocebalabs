@@ -122,16 +122,23 @@ export function SelectedProjectsSection({
             return (
               <MotionReveal key={project.id} delay={index * 0.08}>
                 <article className="group h-full flex flex-col justify-between overflow-hidden rounded-2xl border border-[#30332B] bg-[#20221E] transition-all duration-300 hover:border-[#C4F55C]/60 hover:bg-[#282B25] hover:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8),0_0_25px_rgba(196,245,92,0.12)]">
-                  {/* Top Visual Architecture Header with 3D Depth */}
-                  <div className="relative flex flex-col justify-between border-b border-[#30332B] bg-gradient-to-br from-[#20221E] via-[#161814] to-[#10110F] p-6 space-y-4">
-                    <div className="flex items-center justify-between">
+                  {/* Top Visual Architecture Header with Autonomous Living Telemetry */}
+                  <div className="relative flex flex-col justify-between border-b border-[#30332B] bg-gradient-to-br from-[#20221E] via-[#161814] to-[#10110F] p-6 space-y-4 overflow-hidden">
+                    {/* Continuous Laser Scan / Ambient Energy Pulse */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-[#C4F55C]/10 to-transparent animate-laser-scan"
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between">
                       <span className="inline-flex items-center gap-1.5 rounded-md border border-[#30332B] bg-[#10110F]/90 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#C4F55C]">
                         {isWeb3 ? (
-                          <Layers className="h-3 w-3 text-[#C4F55C]" />
+                          <Layers className="h-3 w-3 text-[#C4F55C] animate-pulse" />
                         ) : (
                           <Cpu className="h-3 w-3 text-[#C4F55C]" />
                         )}
-                        {project.division}
+                        <span>{project.division}</span>
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#C4F55C] animate-ping" />
                       </span>
                       <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#A4A99B] bg-[#10110F]/60 px-2 py-0.5 rounded border border-[#30332B]">
                         <ShieldCheck className="h-3 w-3 text-[#C4F55C]" />
@@ -139,14 +146,42 @@ export function SelectedProjectsSection({
                       </span>
                     </div>
 
-                    <div>
-                      <div className="font-mono text-[11px] uppercase text-[#7E8375] tracking-wider">
-                        Telemetry &amp; Verification:
+                    <div className="relative z-10 flex items-center justify-between">
+                      <div>
+                        <div className="font-mono text-[11px] uppercase text-[#7E8375] tracking-wider">
+                          Telemetry &amp; Verification:
+                        </div>
+                        <p className="mt-1 font-mono text-xs font-semibold text-[#F5F5F0] flex items-center gap-1.5">
+                          <Zap className="h-3.5 w-3.5 text-[#C4F55C]" />
+                          {spec.verifiedMetrics}
+                        </p>
                       </div>
-                      <p className="mt-1 font-mono text-xs font-semibold text-[#F5F5F0] flex items-center gap-1.5">
-                        <Zap className="h-3.5 w-3.5 text-[#C4F55C]" />
-                        {spec.verifiedMetrics}
-                      </p>
+
+                      {/* Distinct Living Animations: Web2 Throughput Equalizer vs Web3 Orbital Ring */}
+                      {isWeb3 ? (
+                        <div className="relative flex items-center justify-center h-8 w-8">
+                          <div
+                            aria-hidden="true"
+                            className="absolute h-7 w-7 rounded-full border border-dashed border-[#C4F55C]/40 animate-spin"
+                            style={{ animationDuration: "6s" }}
+                          />
+                          <span className="h-2 w-2 rounded-full bg-[#C4F55C] shadow-[0_0_8px_#C4F55C]" />
+                        </div>
+                      ) : (
+                        <div className="flex items-end gap-0.5 h-4">
+                          {[0.4, 0.9, 0.6, 1.0, 0.7].map((h, i) => (
+                            <span
+                              key={i}
+                              className="w-1 bg-[#C4F55C] rounded-t-sm"
+                              style={{
+                                height: `${h * 100}%`,
+                                animation: `barPulse 1.2s ease-in-out infinite alternate`,
+                                animationDelay: `${i * 0.15}s`,
+                              }}
+                            />
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
 

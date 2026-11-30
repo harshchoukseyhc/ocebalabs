@@ -18,6 +18,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 import { WEB3_SERVICES_SHELL } from "@/data/divisions";
 import { SkeletonCard } from "@/components/ui/SkeletonCard";
+import { Web3CryptoMatrixVisualizer } from "@/components/ui/Web3CryptoMatrixVisualizer";
 import { cn } from "@/lib/cn";
 
 // Rich metadata for high-end Web3 client onboarding
@@ -414,6 +415,13 @@ export function Web3StackDeck({
                     {service.description}
                   </p>
                 </div>
+
+                {/* Living Cryptographic Visualizer for Active Web3 Card */}
+                {isCenter && (
+                  <div className="mt-4">
+                    <Web3CryptoMatrixVisualizer compact />
+                  </div>
+                )}
 
                 {/* Scope & Deliverables Checklist */}
                 <div className="mt-6 pt-5 border-t border-[#30332B]">
