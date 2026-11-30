@@ -1,7 +1,9 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from "next";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { HeroVideoBackground } from "@/components/ui/HeroVideoBackground";
+import { ChevronDown, ShieldCheck, Cpu, Zap } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 interface HeroAction {
@@ -57,6 +59,15 @@ export function HeroSection({
 
         <Container className="relative z-10 py-20 sm:py-28 lg:py-36">
           <div className="max-w-3xl">
+            {/* Live Client Capacity Pill */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#30332B] bg-[#20221E]/85 backdrop-blur-md px-3.5 py-1 mb-5 text-[11px] font-mono uppercase tracking-widest text-[#A4A99B] shadow-lg shadow-black/40">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C4F55C] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C4F55C]" />
+              </span>
+              <span>Sprint Capacity Available · Onboarding Q4/Q1</span>
+            </div>
+
             {eyebrow && (
               <p
                 style={{ textShadow: "0 1px 8px rgba(16, 17, 15, 0.9)" }}
@@ -106,8 +117,40 @@ export function HeroSection({
                 )}
               </div>
             )}
+
+            {/* Micro Proof Strip: Institutional & Technical Reliability */}
+            <div className="mt-12 pt-8 border-t border-[#30332B]/60 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="h-4 w-4 text-[#C4F55C] shrink-0" />
+                <span className="font-mono text-xs text-[#A4A99B]">
+                  99.98% Protocol Uptime
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Cpu className="h-4 w-4 text-[#C4F55C] shrink-0" />
+                <span className="font-mono text-xs text-[#A4A99B]">
+                  14x AI Workflow Acceleration
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Zap className="h-4 w-4 text-[#C4F55C] shrink-0" />
+                <span className="font-mono text-xs text-[#A4A99B]">
+                  Audited EVM &amp; Solana
+                </span>
+              </div>
+            </div>
           </div>
         </Container>
+
+        {/* Floating Scroll Cue to Divisions */}
+        <Link
+          href="/#divisions"
+          aria-label="Scroll to divisions"
+          className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 items-center gap-2 rounded-full border border-[#30332B] bg-[#20221E]/60 backdrop-blur-md px-4 py-1.5 font-mono text-[11px] text-[#A4A99B] hover:text-[#C4F55C] hover:border-[#C4F55C]/40 transition-colors z-20 group"
+        >
+          <span>Explore Divisions</span>
+          <ChevronDown className="h-3.5 w-3.5 text-[#C4F55C] transition-transform group-hover:translate-y-0.5" />
+        </Link>
       </section>
     );
   }
