@@ -11,11 +11,13 @@ import { ImpactMetricsSection } from "@/components/sections/ImpactMetricsSection
 import { PartnersMarqueeSection } from "@/components/sections/PartnersMarqueeSection";
 import { SelectedProjectsSection } from "@/components/sections/SelectedProjectsSection";
 import { PrinciplesSection } from "@/components/sections/PrinciplesSection";
+import { NetworkPulseCanvas } from "@/components/ui/NetworkPulseCanvas";
+import { LiveActivityFeed } from "@/components/sections/LiveActivityFeed";
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero Section */}
+      {/* 1. Hero Section (PRESERVED UNTOUCHED) */}
       <HeroSection
         variant="ocean"
         eyebrow="OCEBA LABS"
@@ -33,7 +35,7 @@ export default function HomePage() {
         }}
       />
 
-      {/* 2. Web2 & Web3 Divisions */}
+      {/* 2. Web2 & Web3 Divisions with 3D Mouse Tilt & Topology Canvas */}
       <section
         id="divisions"
         aria-labelledby="divisions-heading"
@@ -56,6 +58,13 @@ export default function HomePage() {
               </MotionReveal>
             ))}
           </div>
+
+          {/* Interactive Topology Mesh */}
+          <div className="mt-14">
+            <MotionReveal delay={0.2}>
+              <NetworkPulseCanvas />
+            </MotionReveal>
+          </div>
         </Container>
       </section>
 
@@ -65,20 +74,23 @@ export default function HomePage() {
       {/* 4. Impact & Success Metrics Section */}
       <ImpactMetricsSection />
 
-      {/* 5. Trusted Partners & Ecosystem Section */}
+      {/* 5. Live Activity Feed & Operational Telemetry (High-Trust Enterprise Stream) */}
+      <LiveActivityFeed />
+
+      {/* 6. Trusted Partners & Ecosystem Section */}
       <PartnersMarqueeSection />
 
       <div className="ocean-hairline" aria-hidden="true" />
 
-      {/* 6. Selected Projects Showcase */}
+      {/* 7. Selected Projects Showcase */}
       <SelectedProjectsSection />
 
       <div className="ocean-hairline" aria-hidden="true" />
 
-      {/* 7. Our Principles Section (Refined Foundation) */}
+      {/* 8. Our Principles Section (Refined Foundation) */}
       <PrinciplesSection />
 
-      {/* 8. Final CTA Section */}
+      {/* 9. Final CTA Section */}
       <CTASection
         eyebrow="START A CONVERSATION"
         title="Have an idea worth building?"
