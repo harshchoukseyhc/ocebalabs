@@ -8,6 +8,8 @@ import {
   SlidersHorizontal,
   Zap,
   Terminal,
+  Copy,
+  Check,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { SkeletonCard } from "@/components/ui/SkeletonCard";
@@ -139,6 +141,7 @@ const BENTO_ITEMS: BentoItem[] = [
 export function Web2GalleryShowcase() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>("all");
   const [isLoading, setIsLoading] = useState(true);
+  const [copiedCode, setCopiedCode] = useState(false);
 
   // Progressive load (0.6s) to display skeleton skull structure
   useEffect(() => {
@@ -153,6 +156,15 @@ export function Web2GalleryShowcase() {
     if (category === selectedCategory) return;
     setSelectedCategory(category);
     setIsLoading(true);
+  };
+
+  const handleCopyCode = () => {
+    const code = `const agentEngine = new AutonomousAgentCluster({\n  trigger: "incoming_inquiry",\n  validation: SchemaValidator({ strict: true }),\n  action: async (ctx) => ctx.syncToCRM({ latency: "<40ms" })\n});`;
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(code);
+      setCopiedCode(true);
+      setTimeout(() => setCopiedCode(false), 2000);
+    }
   };
 
   const filteredItems =
@@ -262,7 +274,30 @@ export function Web2GalleryShowcase() {
                           <Terminal className="h-3.5 w-3.5" />
                           pipeline.architecture.ts
                         </span>
-                        <span>v2.4.0 active</span>
+                        <div className="flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleCopyCode();
+                            }}
+                            aria-label="Copy architecture code"
+                            className="inline-flex items-center gap-1 text-[11px] text-[#A4A99B] hover:text-[#C4F55C] transition-colors"
+                          >
+                            {copiedCode ? (
+                              <>
+                                <Check className="h-3 w-3 text-[#C4F55C]" />
+                                <span className="text-[#C4F55C]">Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" />
+                                <span>Copy Code</span>
+                              </>
+                            )}
+                          </button>
+                          <span>v2.4.0 active</span>
+                        </div>
                       </div>
                       <p className="text-[#F5F5F0]">
                         <span className="text-[#C4F55C]">const</span> agentEngine ={" "}
