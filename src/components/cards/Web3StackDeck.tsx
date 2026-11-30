@@ -12,6 +12,8 @@ import {
   CheckCircle2,
   Maximize2,
   Grid,
+  Copy,
+  Check,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { WEB3_SERVICES_SHELL } from "@/data/divisions";
@@ -119,6 +121,8 @@ export function Web3StackDeck({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(simulateLoading);
   const [viewMode, setViewMode] = useState<"deck" | "grid">("deck");
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
   const items = WEB3_SERVICES_SHELL;
@@ -140,6 +144,32 @@ export function Web3StackDeck({
   const handleNext = useCallback(() => {
     setActiveIndex((prev) => (prev === count - 1 ? 0 : prev + 1));
   }, [count]);
+
+  // Touch Swipe for Mobile Responsiveness
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const diff = touchStartX - touchEndX;
+    if (diff > 45) {
+      handleNext();
+    } else if (diff < -45) {
+      handlePrev();
+    }
+    setTouchStartX(null);
+  };
+
+  const handleCopySpec = (title: string, deliverables: string[]) => {
+    const text = `Oceba Labs Web3 — ${title}\nVerified Deliverables:\n- ${deliverables.join("\n- ")}`;
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+      setCopiedId(title);
+      setTimeout(() => setCopiedId(null), 2000);
+    }
+  };
 
   // Keyboard navigation
   useEffect(() => {
@@ -260,7 +290,11 @@ export function Web3StackDeck({
 
       {/* 3D Stack Deck View */}
       {viewMode === "deck" ? (
-        <div className="relative min-h-[520px] sm:min-h-[540px] w-full perspective-1200 flex items-center justify-center overflow-visible py-6 select-none">
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="relative min-h-[520px] sm:min-h-[540px] w-full perspective-1200 flex items-center justify-center overflow-visible py-6 select-none"
+        >
           {items.map((service, index) => {
             let offset = index - activeIndex;
 
@@ -410,13 +444,39 @@ export function Web3StackDeck({
                     ))}
                   </div>
 
-                  <Link
-                    href={`/contact?service=${service.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#C4F55C] px-4 py-2 text-xs font-semibold text-[#10110F] transition-all hover:bg-[#D4FF75] active:scale-95 shadow-md shadow-[#C4F55C]/15"
-                  >
-                    <span>Onboard Scope</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <div className="flex items-center gap-2">
+                    {isCenter && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleCopySpec(service.title, spec.deliverables);
+                        }}
+                        aria-label="Copy deliverables checklist"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#30332B] bg-[#161814] px-3 py-2 text-xs font-mono text-[#A4A99B] transition-colors hover:border-[#C4F55C]/40 hover:text-[#F5F5F0]"
+                      >
+                        {copiedId === service.title ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-[#C4F55C]" />
+                            <span className="text-[#C4F55C]">Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span className="hidden sm:inline">Copy Spec</span>
+                          </>
+                        )}
+                      </button>
+                    )}
+
+                    <Link
+                      href={`/contact?service=${service.id}`}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#C4F55C] px-4 py-2 text-xs font-semibold text-[#10110F] transition-all hover:bg-[#D4FF75] active:scale-95 shadow-md shadow-[#C4F55C]/15"
+                    >
+                      <span>Onboard Scope</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             );
@@ -473,9 +533,13 @@ export function Web3StackDeck({
         </div>
       )}
 
-      {/* Bottom Pagination Dots */}
+      {/* Bottom Pagination Dots & Mobile Swipe Cue */}
       {viewMode === "deck" && (
-        <div className="flex items-center justify-center gap-2 pt-2">
+        <div className="space-y-3 pt-2">
+          <p className="block sm:hidden text-center font-mono text-[11px] text-[#7E8375]">
+            ← Swipe horizontally to shift protocols →
+          </p>
+          <div className="flex items-center justify-center gap-2">
           {items.map((_, i) => (
             <button
               key={i}
