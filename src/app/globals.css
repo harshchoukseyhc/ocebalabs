@@ -1,26 +1,184 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Oceba Labs Graphite Black + Lime Palette */
+  --color-primary-bg: #10110F;         /* Primary background */
+  --color-secondary-bg: #20221E;       /* Secondary sections, cards, panels */
+  --color-accent-lime: #C4F55C;        /* Lime accent */
+  --color-primary-text: #F5F5F0;       /* Headings, primary text */
+  --color-secondary-text: #A4A99B;     /* Secondary text, descriptions */
+  --color-border-subtle: #30332B;      /* Subtle borders and dividers */
+
+  /* Semantic Aliases */
+  --background: var(--color-primary-bg);
+  --foreground: var(--color-secondary-text);
+
+  /* Design Tokens mapped to Graphite Black + Lime */
+  --color-abyss: #10110F;
+  --color-ocean-blue: #20221E;
+  --color-deep-ocean: #161814;
+  --color-card: #20221E;
+  --color-pure-white: #F5F5F0;
+  --color-body-text: #A4A99B;
+  --color-accent-blue: #C4F55C;
+  --color-border: #30332B;
+  --color-soft-white: #F5F5F0;
+  --color-muted-blue: #A4A99B;
+  --color-subtle-blue: #7E8375;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Graphite + Lime Palette */
+  --color-graphite-dark: #10110F;
+  --color-graphite-surface: #20221E;
+  --color-graphite-elevated: #282B25;
+  --color-graphite-border: #30332B;
+  --color-lime-accent: #C4F55C;
+  --color-lime-hover: #D4FF75;
+  --color-warm-white: #F5F5F0;
+  --color-graphite-muted: #A4A99B;
+
+  /* Retained Token Names for compatibility */
+  --color-abyss: #10110F;
+  --color-ocean-blue: #20221E;
+  --color-deep-ocean: #161814;
+  --color-card: #20221E;
+  --color-body-text: #A4A99B;
+  --color-accent-blue: #C4F55C;
+  --color-border: #30332B;
+  --color-pure-white: #F5F5F0;
+  --color-soft-white: #F5F5F0;
+  --color-muted-blue: #A4A99B;
+  --color-subtle-blue: #7E8375;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: #10110F;
+  color: #A4A99B;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #10110F;
+  color: #A4A99B;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #C4F55C;
+  color: #10110F;
+}
+
+/* Accessible keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid #C4F55C;
+  outline-offset: 2px;
+}
+
+/* Accent Lime Gradient */
+.accent-gradient {
+  background: linear-gradient(135deg, #C4F55C 0%, #A8D944 50%, #7FAF32 100%);
+}
+
+.text-accent-gradient {
+  background: linear-gradient(135deg, #C4F55C 0%, #A8D944 50%, #7FAF32 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle hairline divider */
+.ocean-hairline,
+.graphite-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(48, 51, 43, 0) 0%,
+    rgba(48, 51, 43, 0.9) 50%,
+    rgba(48, 51, 43, 0) 100%
+  );
+}
+
+/* Marquee continuous Left-to-Right loop */
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-ltr:hover {
+  animation-play-state: paused;
+}
+
+/* 3D Perspective Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+/* Shimmer animation for skeleton skull loaders */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(196, 245, 92, 0.08) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer-sweep 1.8s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-ltr,
+  .animate-shimmer::after {
+    animation: none !important;
+    transform: none !important;
+  }
 }
