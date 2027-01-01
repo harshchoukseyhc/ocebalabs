@@ -54,7 +54,7 @@
   --color-muted-blue: #A4A99B;
   --color-subtle-blue: #7E8375;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -74,7 +74,7 @@ body {
   background-color: #10110F;
   color: #A4A99B;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 

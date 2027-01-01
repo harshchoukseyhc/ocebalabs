@@ -11,6 +11,10 @@ interface CTASectionProps {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  showEyebrow?: boolean;
+  showCommitments?: boolean;
+  showNote?: boolean;
+  showBrandAccent?: boolean;
   className?: string;
 }
 
@@ -22,6 +26,10 @@ export function CTASection({
   primaryHref = "/contact",
   secondaryLabel = "Review Terms & MSA",
   secondaryHref = "/terms",
+  showEyebrow = true,
+  showCommitments = true,
+  showNote = true,
+  showBrandAccent = false,
   className,
 }: CTASectionProps) {
   return (
@@ -34,13 +42,22 @@ export function CTASection({
             className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#C4F55C]/10 blur-3xl"
           />
 
+          {showBrandAccent && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 right-8 h-52 w-52 rounded-full border border-[#30332B]/70 opacity-60"
+            />
+          )}
+
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#30332B] bg-[#10110F] px-3.5 py-1 text-[11px] font-mono uppercase tracking-widest text-[#C4F55C]">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>{eyebrow}</span>
-              </div>
+              {showEyebrow && eyebrow && (
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#30332B] bg-[#10110F] px-3.5 py-1 text-[11px] font-mono uppercase tracking-widest text-[#C4F55C]">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <span>{eyebrow}</span>
+                </div>
+              )}
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#F5F5F0] leading-[1.12]">
                 {title}
@@ -51,24 +68,26 @@ export function CTASection({
               </p>
 
               {/* High-Trust Deal Closing Commitments */}
-              <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#A4A99B]">
-                <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-[#C4F55C] shrink-0" />
-                  <span>24-Hour Technical SOW Response</span>
+              {showCommitments && (
+                <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#A4A99B]">
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-[#C4F55C] shrink-0" />
+                    <span>24-Hour Technical SOW Response</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Lock className="h-4 w-4 text-[#C4F55C] shrink-0" />
+                    <span>Mutual NDA Coverage Included</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <FileCode className="h-4 w-4 text-[#C4F55C] shrink-0" />
+                    <span>100% Client Code &amp; IP Ownership</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Coins className="h-4 w-4 text-[#C4F55C] shrink-0" />
+                    <span>Milestone Escrow (Fiat Wire + Stablecoins)</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Lock className="h-4 w-4 text-[#C4F55C] shrink-0" />
-                  <span>Mutual NDA Coverage Included</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <FileCode className="h-4 w-4 text-[#C4F55C] shrink-0" />
-                  <span>100% Client Code &amp; IP Ownership</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Coins className="h-4 w-4 text-[#C4F55C] shrink-0" />
-                  <span>Milestone Escrow (Fiat Wire + Stablecoins)</span>
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Right Action Matrix */}
@@ -94,9 +113,11 @@ export function CTASection({
                 </Button>
               )}
 
-              <p className="font-mono text-[11px] text-[#7E8375] text-center lg:text-right">
-                Direct engagement with Principal Systems Architects.
-              </p>
+              {showNote && (
+                <p className="font-mono text-[11px] text-[#7E8375] text-center lg:text-right">
+                  Direct engagement with Principal Systems Architects.
+                </p>
+              )}
             </div>
           </div>
         </div>

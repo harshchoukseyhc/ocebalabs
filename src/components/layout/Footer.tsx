@@ -1,201 +1,181 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
-import { Wordmark } from "@/components/brand/Wordmark";
 import { Container } from "@/components/ui/Container";
-import { ShieldCheck, Clock, ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { CurrentYear } from "@/components/layout/CurrentYear";
+import { MotionReveal } from "@/components/motion/MotionReveal";
+
+const COMPANY_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/#pillars" },
+  { label: "Web2", href: "/web2" },
+  { label: "Web3", href: "/web3" },
+];
+
+const EXPLORE_LINKS = [
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms & Conditions", href: "/terms" },
+];
 
 export function Footer() {
-  const [utcTime, setUtcTime] = useState("");
-
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setUtcTime(now.toUTCString().slice(17, 25) + " UTC");
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
-    <footer className="border-t border-[#30332B] bg-[#10110F]">
-      <Container className="py-14 sm:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
-          {/* Brand Summary */}
-          <div className="md:col-span-4 space-y-4">
-            <Wordmark href="/" />
-            <p className="max-w-sm text-sm leading-relaxed text-[#A4A99B]">
-              {SITE_CONFIG.positioning}
-            </p>
+    <footer className="relative overflow-hidden border-t border-[#30332B] bg-[#10110F]">
+      <Container className="pt-16 pb-10 sm:pt-20 sm:pb-12 lg:pt-24">
+        {/* A. Upper Footer — Three Main Areas */}
+        <MotionReveal>
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+            {/* Left Column: Positioning Headline + Direct Contact Action */}
+            <div className="md:col-span-6 space-y-6">
+              <h2 className="max-w-md text-2xl font-semibold tracking-[-0.025em] leading-[1.2] text-[#F5F5F0] sm:text-3xl">
+                Building what moves business forward.
+              </h2>
 
-            {/* Live Operational Status & UTC Clock */}
-            <div className="rounded-xl border border-[#30332B] bg-[#161814] p-3 space-y-1.5 font-mono text-xs max-w-xs">
-              <div className="flex items-center justify-between text-[#C4F55C]">
-                <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#C4F55C] animate-pulse" />
-                  Systems Operational
-                </span>
-                <span className="text-[#A4A99B] text-[11px]">99.98% SLA</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-[#7E8375]">
-                <Clock className="h-3 w-3 text-[#A4A99B]" />
-                <span>Global Desk: {utcTime || "Synchronizing..."}</span>
+              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+                <Button
+                  href="/contact"
+                  variant="primary"
+                  size="md"
+                  iconRight={<ArrowUpRight className="h-4 w-4" aria-hidden="true" />}
+                >
+                  Let&apos;s Talk
+                </Button>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-sm font-normal text-[#A4A99B] underline decoration-[#30332B] underline-offset-4 transition-colors duration-200 hover:text-[#C4F55C] hover:decoration-[#C4F55C]"
+                >
+                  <span>Start a project inquiry</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#C4F55C]" aria-hidden="true" />
+                </Link>
               </div>
             </div>
-          </div>
 
-          {/* Navigation */}
-          <div className="md:col-span-2">
-            <h2 className="font-mono text-xs uppercase tracking-[0.15em] text-[#F5F5F0]">
-              Navigation
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {SITE_CONFIG.navItems.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-[#A4A99B] transition-colors hover:text-[#C4F55C]"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-[#A4A99B] transition-colors hover:text-[#C4F55C]"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
+            {/* Middle Column: Company */}
+            <div className="md:col-span-3">
+              <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#7E8375]">
+                Company
+              </h3>
+              <ul className="mt-5 space-y-3 text-sm">
+                {COMPANY_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-block text-[#A4A99B] transition-all duration-200 hover:translate-x-0.5 hover:text-[#C4F55C]"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Divisions */}
-          <div className="md:col-span-2">
-            <h2 className="font-mono text-xs uppercase tracking-[0.15em] text-[#F5F5F0]">
-              Divisions
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/web2"
-                  className="text-[#A4A99B] transition-colors hover:text-[#C4F55C]"
-                >
-                  Web2 Solutions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/web3"
-                  className="text-[#A4A99B] transition-colors hover:text-[#C4F55C]"
-                >
-                  Web3 Infrastructure
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects"
-                  className="text-[#A4A99B] transition-colors hover:text-[#C4F55C]"
-                >
-                  Case Studies
-                </Link>
-              </li>
-            </ul>
+            {/* Right Column: Explore */}
+            <div className="md:col-span-3">
+              <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#7E8375]">
+                Explore
+              </h3>
+              <ul className="mt-5 space-y-3 text-sm">
+                {EXPLORE_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-block text-[#A4A99B] transition-all duration-200 hover:translate-x-0.5 hover:text-[#C4F55C]"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
+        </MotionReveal>
 
-          {/* Legal & Governance */}
-          <div className="md:col-span-2">
-            <h2 className="font-mono text-xs uppercase tracking-[0.15em] text-[#F5F5F0]">
-              Governance
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/terms"
-                  className="text-[#A4A99B] transition-colors hover:text-[#C4F55C]"
-                >
-                  Terms &amp; MSA
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy"
-                  className="text-[#A4A99B] transition-colors hover:text-[#C4F55C]"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/cookies"
-                  className="text-[#A4A99B] transition-colors hover:text-[#C4F55C]"
-                >
-                  Cookie Policy
-                </Link>
-              </li>
-            </ul>
+        {/* B. Oversized OCEBA LABS Signature Wordmark */}
+        <MotionReveal delay={0.08} yOffset={10}>
+          <div className="relative mt-16 pt-4 sm:mt-20 lg:mt-24">
+            {/* Subtle ambient lime depth glow centered low behind the signature */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(196,245,92,0.06)_0%,transparent_75%)]"
+            />
+
+            <div className="relative flex w-full items-center justify-center gap-[0.18em] select-none overflow-hidden text-[clamp(2.2rem,12.2vw,9.5rem)] leading-[0.88]">
+              {/* Official Oceba Labs Logo Symbol */}
+              <div className="relative h-[0.76em] w-[0.76em] shrink-0 overflow-hidden rounded-[0.14em]">
+                <Image
+                  src="/images/oceba-logo.png"
+                  alt="Oceba Labs"
+                  width={160}
+                  height={160}
+                  quality={90}
+                  className="h-full w-full object-contain"
+                />
+              </div>
+
+              {/* Monumental Uppercase Poppins Wordmark with Subtle Vertical Fade */}
+              <span
+                aria-label="Oceba Labs"
+                className="font-semibold uppercase tracking-[-0.04em] whitespace-nowrap bg-gradient-to-b from-[#F5F5F0] via-[#A4A99B]/65 to-[#10110F]/15 bg-clip-text text-transparent"
+              >
+                OCEBA LABS
+              </span>
+            </div>
           </div>
+        </MotionReveal>
 
-          {/* Connect Details */}
-          <div className="md:col-span-2">
-            <h2 className="font-mono text-xs uppercase tracking-[0.15em] text-[#F5F5F0]">
-              Initiate
-            </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#A4A99B]">
-              <li>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1 text-[#F5F5F0] underline decoration-[#30332B] underline-offset-4 transition-colors hover:text-[#C4F55C] hover:decoration-[#C4F55C]"
-                >
-                  <span>Start an inquiry</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#C4F55C]" />
-                </Link>
-              </li>
-              <li className="font-mono text-xs text-[#7E8375]">
-                {SITE_CONFIG.placeholders.email}
-              </li>
-              <li className="font-mono text-xs text-[#7E8375]">
-                {SITE_CONFIG.placeholders.xHandle}
-              </li>
-              <li className="font-mono text-xs text-[#7E8375]">
-                {SITE_CONFIG.placeholders.location}
-              </li>
-            </ul>
-          </div>
-        </div>
+        {/* C. Thin Horizontal Divider & Bottom Footer Bar */}
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-[#30332B] pt-7 text-xs text-[#7E8375] sm:flex-row sm:items-center">
+          <p>
+            {SITE_CONFIG.name}. All rights reserved. © <CurrentYear />
+          </p>
 
-        {/* Bottom Bar with Corporate Guarantees */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#30332B] pt-8 text-xs text-[#7E8375] sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-[#C4F55C]" />
-            <p>© 2026 {SITE_CONFIG.name}. Master Services Agreement Protected.</p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-5">
             <Link
               href="/privacy"
-              className="transition-colors hover:text-[#C4F55C]"
+              className="transition-colors duration-200 hover:text-[#C4F55C]"
             >
-              Privacy Policy
+              Privacy
             </Link>
-            <span>·</span>
             <Link
               href="/terms"
-              className="transition-colors hover:text-[#C4F55C]"
+              className="transition-colors duration-200 hover:text-[#C4F55C]"
             >
-              Terms &amp; MSA
+              Terms
             </Link>
-            <span>·</span>
-            <Link
-              href="/cookies"
-              className="transition-colors hover:text-[#C4F55C]"
+            <a
+              href={SITE_CONFIG.socialLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors duration-200 hover:text-[#C4F55C]"
             >
-              Cookie Policy
-            </Link>
+              <span>Instagram</span>
+              <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
+            </a>
+            <a
+              href={SITE_CONFIG.socialLinks.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors duration-200 hover:text-[#C4F55C]"
+            >
+              <span>X</span>
+              <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
+            </a>
+            <a
+              href={SITE_CONFIG.socialLinks.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors duration-200 hover:text-[#C4F55C]"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="h-3 w-3 opacity-70" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </Container>

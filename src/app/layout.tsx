@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
+import { Poppins } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import { SITE_CONFIG } from "@/config/site";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -7,6 +7,13 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import "./globals.css";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 
 const siteUrl = "https://ocebalabs.com";
 
@@ -52,11 +59,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png" },
     ],
-    shortcut: "/icon.svg",
+    shortcut: "/icon.png",
     apple: [
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/apple-icon.png", type: "image/png" },
     ],
   },
   openGraph: {
@@ -105,7 +112,7 @@ const organizationSchema = {
   name: SITE_CONFIG.name,
   legalName: "Oceba Labs Inc.",
   url: siteUrl,
-  logo: `${siteUrl}/icon.svg`,
+  logo: `${siteUrl}/images/oceba-logo.png`,
   description: SITE_CONFIG.positioning,
   knowsAbout: [
     "AI Automation Services",
@@ -220,7 +227,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${poppins.variable} ${GeistMono.variable} h-full antialiased`}
     >
       <head>
         <script

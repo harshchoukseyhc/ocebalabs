@@ -30,8 +30,8 @@ function getReducedMotionServerSnapshot(): boolean {
 }
 
 export function HeroVideoBackground({
-  videoSrc = "/videos/observe-hero.mp4",
-  posterSrc = "/images/ocean-hero.jpg",
+  videoSrc = "/videos/hero-background.mp4",
+  posterSrc = "/images/hero-poster.jpg",
   className,
 }: HeroVideoBackgroundProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -44,9 +44,6 @@ export function HeroVideoBackground({
   useEffect(() => {
     const video = videoRef.current;
     if (!video || prefersReducedMotion) return;
-
-    // Smooth ambient speed
-    video.playbackRate = 0.5;
 
     const playPromise = video.play();
     if (playPromise !== undefined) {
@@ -61,18 +58,18 @@ export function HeroVideoBackground({
       aria-hidden="true"
       className="absolute inset-0 h-full w-full overflow-hidden select-none pointer-events-none"
     >
-      {/* Ocean fallback poster: Prevents black frame before video loads & serves reduced motion */}
+      {/* Fallback poster: Prevents black frame before video loads & serves reduced motion */}
       <Image
         src={posterSrc}
-        alt="Oceba Labs ocean ambiance"
+        alt="Oceba Labs background ambiance"
         fill
         priority
         quality={90}
         sizes="100vw"
-        className={`object-cover object-bottom ${className || ""}`}
+        className={`object-cover object-center ${className || ""}`}
       />
 
-      {/* Looping ambient background video anchored to bottom where glowing subject resides */}
+      {/* Looping ambient background video */}
       {!prefersReducedMotion && (
         <video
           ref={videoRef}
@@ -82,15 +79,11 @@ export function HeroVideoBackground({
           playsInline
           preload="auto"
           poster={posterSrc}
-          className={`absolute inset-0 h-full w-full object-cover object-bottom motion-reduce:hidden ${
+          className={`absolute inset-0 h-full w-full object-cover object-center motion-reduce:hidden ${
             className || ""
           }`}
         >
           <source src={videoSrc} type="video/mp4" />
-          <source
-            src="https://designerstephen.github.io/public-assets/videos/observe-hero.mp4"
-            type="video/mp4"
-          />
         </video>
       )}
     </div>

@@ -1,75 +1,78 @@
-import Link from "next/link";
-import { cn } from "@/lib/cn";
+import { Logo, type LogoTheme } from "@/components/brand/Logo";
 
 interface WordmarkProps {
   href?: string;
   className?: string;
   showMark?: boolean;
+  theme?: LogoTheme;
 }
 
 /**
- * Clean text-based Oceba Labs wordmark with a subtle architectural ocean horizon mark.
+ * Standalone official Oceba Labs symbol mark.
+ */
+export function OcebaLogoMark({
+  className,
+  size = 36,
+  theme = "dark",
+}: {
+  className?: string;
+  size?: number;
+  theme?: LogoTheme;
+}) {
+  const mappedSize =
+    size >= 60 ? "xl" : size >= 46 ? "lg" : size >= 34 ? "md" : "sm";
+
+  return (
+    <Logo
+      variant="mark"
+      size={mappedSize}
+      theme={theme}
+      className={className}
+    />
+  );
+}
+
+/**
+ * Official Oceba Labs horizontal logo lockup with wordmark.
+ */
+export function OcebaLogoLockup({
+  size = "md",
+  theme = "dark",
+  className,
+}: {
+  size?: "md" | "lg";
+  theme?: LogoTheme;
+  className?: string;
+}) {
+  return (
+    <Logo
+      variant="full"
+      size={size === "lg" ? "xl" : "md"}
+      theme={theme}
+      subtitle="Web2 · AI · Web3"
+      className={className}
+    />
+  );
+}
+
+/**
+ * Primary Oceba Labs navbar and footer logo with wordmark.
  */
 export function Wordmark({
   href = "/",
   className,
   showMark = true,
+  theme = "dark",
 }: WordmarkProps) {
-  const content = (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2.5 text-[1.0625rem] font-medium tracking-[-0.02em] text-white select-none",
-        className
-      )}
-    >
-      {showMark && (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="none"
-          aria-hidden="true"
-          className="shrink-0 text-[#C4F55C]"
-        >
-          <rect
-            x="1"
-            y="1"
-            width="18"
-            height="18"
-            rx="4"
-            stroke="#30332B"
-            strokeWidth="1.25"
-          />
-          <path
-            d="M4.2 11.2C6.1 9.6 8 9.6 10 11.2C12 12.8 13.9 12.8 15.8 11.2"
-            stroke="#F5F5F0"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M4.2 7.8C6.1 6.4 8 6.4 10 7.8C12 9.2 13.9 9.2 15.8 7.8"
-            stroke="currentColor"
-            strokeOpacity="0.85"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-          />
-        </svg>
-      )}
-      <span>Oceba Labs</span>
-    </span>
-  );
-
-  if (!href) {
-    return content;
-  }
-
   return (
-    <Link
-      href={href}
-      aria-label="Oceba Labs home"
-      className="inline-flex items-center rounded-md py-1 transition-opacity hover:opacity-90"
-    >
-      {content}
-    </Link>
+    <Logo
+      variant="full"
+      size="sm"
+      theme={theme}
+      href={href || null}
+      showMark={showMark}
+      priority
+      className={className}
+    />
   );
 }

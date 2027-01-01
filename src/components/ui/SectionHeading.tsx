@@ -30,13 +30,13 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-[#C4F55C]">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-[#C4F55C]">
           {eyebrow}
         </p>
       )}
       <TitleTag
         id={titleId}
-        className="text-2xl font-medium tracking-[-0.025em] leading-[1.16] text-[#F5F5F0] sm:text-3xl lg:text-[2.25rem]"
+        className="text-2xl font-semibold tracking-[-0.025em] leading-[1.15] text-[#F5F5F0] sm:text-3xl lg:text-[2.375rem]"
       >
         {title}
       </TitleTag>

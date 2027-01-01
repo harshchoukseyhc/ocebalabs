@@ -40,10 +40,13 @@ export function HeroSection({
           className
         )}
       >
-        {/* Full-width Responsive Video Background anchored to bottom to display the glowing orb */}
-        <HeroVideoBackground videoSrc="/videos/observe-hero.mp4" />
+        {/* Full-width Responsive Video Background */}
+        <HeroVideoBackground
+          videoSrc="/videos/hero-background.mp4"
+          posterSrc="/images/hero-poster.jpg"
+        />
 
-        {/* Subtle Graphite Black Overlays: Keeps glowing video subject clearly visible while ensuring text readability */}
+        {/* Subtle Graphite Black Overlays: Keeps video clearly visible while ensuring text readability */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[#10110F]/25 pointer-events-none"
@@ -142,13 +145,13 @@ export function HeroSection({
           </div>
         </Container>
 
-        {/* Floating Scroll Cue to Divisions */}
+        {/* Floating Scroll Cue */}
         <Link
-          href="/#divisions"
-          aria-label="Scroll to divisions"
+          href="/#events"
+          aria-label="Scroll to events"
           className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 items-center gap-2 rounded-full border border-[#30332B] bg-[#20221E]/60 backdrop-blur-md px-4 py-1.5 font-mono text-[11px] text-[#A4A99B] hover:text-[#C4F55C] hover:border-[#C4F55C]/40 transition-colors z-20 group"
         >
-          <span>Explore Divisions</span>
+          <span>Scroll to Explore</span>
           <ChevronDown className="h-3.5 w-3.5 text-[#C4F55C] transition-transform group-hover:translate-y-0.5" />
         </Link>
       </section>

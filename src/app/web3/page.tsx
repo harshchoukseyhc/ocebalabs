@@ -1,52 +1,79 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { Web3StackDeck } from "@/components/cards/Web3StackDeck";
+import { Web3OverviewHero } from "@/components/sections/web3/Web3OverviewHero";
+import { Web3CapabilitiesSection } from "@/components/sections/web3/Web3CapabilitiesSection";
+import { Web3WhySection } from "@/components/sections/web3/Web3WhySection";
+import { Web3ProcessSection } from "@/components/sections/web3/Web3ProcessSection";
 import { CTASection } from "@/components/sections/CTASection";
+import { WEB3_SERVICES } from "@/data/web3-services";
 
 export const metadata: Metadata = {
-  title: "Web3 Division",
+  title: {
+    absolute: "Web3 Development & Blockchain Solutions | Oceba Labs",
+  },
   description:
-    "Blockchain engineering, tokenization, token launch support, Web3 products, community infrastructure, and ecosystem growth by Oceba Labs.",
+    "Oceba Labs delivers blockchain development, tokenization, Web3 product development, token launch strategy and ecosystem growth solutions.",
+  alternates: {
+    canonical: "/web3",
+  },
+  openGraph: {
+    title: "Web3 Development & Blockchain Solutions | Oceba Labs",
+    description:
+      "Oceba Labs delivers blockchain development, tokenization, Web3 product development, token launch strategy and ecosystem growth solutions.",
+    url: "/web3",
+    type: "website",
+  },
+};
+
+const web3ServicesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Web3 Development & Blockchain Solutions | Oceba Labs",
+  description:
+    "Oceba Labs delivers blockchain development, tokenization, Web3 product development, token launch strategy and ecosystem growth solutions.",
+  url: "https://ocebalabs.com/web3",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: WEB3_SERVICES.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: service.title,
+      description: service.shortDescription,
+      url: `https://ocebalabs.com/web3/${service.slug}`,
+    })),
+  },
 };
 
 export default function Web3Page() {
   return (
     <>
-      <HeroSection
-        variant="page"
-        eyebrow="WEB3 DIVISION"
-        title="Decentralized infrastructure and ecosystem growth"
-        description="Comprehensive technical practice covering smart contract engineering, tokenization modeling, institutional dApp interfaces, liquidity architecture, and high-velocity ecosystem marketing."
-        primaryAction={{
-          label: "Discuss a Web3 Build",
-          href: "/contact",
-          iconRight: <ArrowUpRight className="h-4 w-4" />,
-        }}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(web3ServicesJsonLd) }}
       />
 
-      <section className="py-16 sm:py-24 bg-[#10110F] overflow-hidden">
-        <Container>
-          <div className="mb-12">
-            <SectionHeading
-              eyebrow="PROTOCOL ARCHITECTURE &amp; 3D DECK"
-              title="Decentralized Capabilities Deck"
-              description="Navigate through our audited Web3 disciplines. Use the interactive 3D deck or switch to grid view to inspect verified scopes and deliverables."
-            />
-          </div>
+      {/* 1. Hero Section */}
+      <Web3OverviewHero />
 
-          {/* 3D Stack / Card Deck with Depth, Blurry Side Cards and Shifting Arrows */}
-          <Web3StackDeck />
-        </Container>
-      </section>
+      {/* 2. Six Core Web3 Capabilities */}
+      <Web3CapabilitiesSection />
 
+      {/* 3. Why Oceba Labs */}
+      <Web3WhySection />
+
+      {/* 4. Process: Discover -> Architect -> Build -> Launch -> Grow */}
+      <Web3ProcessSection />
+
+      {/* 5. Final CTA */}
       <CTASection
-        title="Ship Web3 systems with technical rigor"
-        description="Partner with Oceba Labs across smart contract development, product engineering, and structured launch execution."
-        secondaryLabel="Explore Web2"
-        secondaryHref="/web2"
+        title="Have a Web3 idea worth building?"
+        description="Let's turn your vision into a product, infrastructure or ecosystem built for the decentralized future."
+        primaryLabel="Let's Build Together"
+        primaryHref="/contact?division=web3"
+        secondaryLabel=""
+        secondaryHref=""
+        showEyebrow={false}
+        showCommitments={false}
+        showNote={false}
       />
     </>
   );

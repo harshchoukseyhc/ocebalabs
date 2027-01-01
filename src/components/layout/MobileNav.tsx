@@ -59,10 +59,12 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
           >
             <ul className="space-y-1.5">
               {SITE_CONFIG.navItems.map((item) => {
+                const isHashLink = item.href.includes("#");
                 const isActive =
-                  item.href === "/"
+                  !isHashLink &&
+                  (item.href === "/"
                     ? pathname === "/"
-                    : pathname.startsWith(item.href);
+                    : pathname.startsWith(item.href));
 
                 return (
                   <li key={item.href}>

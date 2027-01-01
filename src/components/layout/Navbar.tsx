@@ -17,6 +17,7 @@ export function Navbar() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
   const mobileOpen = openForPath === pathname;
+  const isHomeHero = pathname === "/";
 
   const closeMobile = useCallback(() => {
     setOpenForPath(null);
@@ -29,49 +30,50 @@ export function Navbar() {
       if (totalHeight > 0) {
         setScrollProgress((window.scrollY / totalHeight) * 100);
       }
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const isTransparent = isHomeHero && !isScrolled && !mobileOpen;
 
   return (
     <>
       <header
         className={cn(
           "sticky top-0 z-50 h-16 border-b transition-all duration-300",
-          isScrolled
-            ? "border-[#30332B] bg-[#10110F]/95 backdrop-blur-xl shadow-lg shadow-black/40"
-            : "border-[#30332B]/60 bg-[#10110F]/85 backdrop-blur-md"
+          isTransparent
+            ? "border-transparent bg-transparent"
+            : "border-[#30332B] bg-[#10110F]/92 backdrop-blur-xl shadow-lg shadow-black/40"
         )}
       >
-        {/* Dynamic Scroll Reading Indicator Bar */}
+        {/* Subtle Scroll Reading Indicator */}
         <div
           aria-hidden="true"
-          className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#C4F55C] via-[#A8D944] to-[#C4F55C] transition-all duration-150 ease-out shadow-[0_0_8px_rgba(196,245,92,0.8)]"
+          className={cn(
+            "absolute top-0 left-0 h-[1.5px] bg-gradient-to-r from-[#C4F55C] via-[#A8D944] to-[#C4F55C] transition-opacity duration-300",
+            isScrolled ? "opacity-100" : "opacity-0"
+          )}
           style={{ width: `${scrollProgress}%` }}
         />
 
         <Container className="flex h-full items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <Wordmark href="/" />
-            {/* Live Operational Badge */}
-            <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-[#30332B] bg-[#161814] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#A4A99B]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C4F55C] animate-pulse" />
-              Sprints Active
-            </span>
-          </div>
+          <Wordmark href="/" />
 
           <nav
             aria-label="Primary"
             className="hidden items-center gap-1 md:flex"
           >
             {SITE_CONFIG.navItems.map((item) => {
+              const isHashLink = item.href.includes("#");
               const isActive =
-                item.href === "/"
+                !isHashLink &&
+                (item.href === "/"
                   ? pathname === "/"
-                  : pathname.startsWith(item.href);
+                  : pathname.startsWith(item.href));
 
               return (
                 <Link
@@ -79,10 +81,12 @@ export function Navbar() {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "relative rounded-md px-3.5 py-2 text-sm font-medium transition-colors duration-150",
+                    "relative rounded-md px-3.5 py-2 text-sm font-medium transition-colors duration-200",
                     isActive
                       ? "text-[#F5F5F0]"
-                      : "text-[#A4A99B] hover:text-[#F5F5F0]"
+                      : isTransparent
+                        ? "text-[#F5F5F0]/80 hover:text-[#F5F5F0]"
+                        : "text-[#A4A99B] hover:text-[#F5F5F0]"
                   )}
                 >
                   {item.label}
@@ -102,7 +106,6 @@ export function Navbar() {
               href={SITE_CONFIG.primaryCta.href}
               variant="primary"
               size="sm"
-              className="shadow-md shadow-[#C4F55C]/15"
             >
               {SITE_CONFIG.primaryCta.label}
             </Button>
@@ -116,7 +119,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-panel"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#30332B] bg-[#20221E] text-[#A4A99B] transition-colors hover:border-[#C4F55C]/40 hover:text-[#F5F5F0] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#30332B] bg-[#20221E]/90 text-[#A4A99B] transition-colors hover:border-[#C4F55C]/40 hover:text-[#F5F5F0] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

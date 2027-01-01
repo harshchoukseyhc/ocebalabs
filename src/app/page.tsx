@@ -1,104 +1,50 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { DIVISIONS } from "@/data/divisions";
-import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { CTASection } from "@/components/sections/CTASection";
-import { DivisionCard } from "@/components/cards/DivisionCard";
-import { MotionReveal } from "@/components/motion/MotionReveal";
-import { EventGallerySection } from "@/components/sections/EventGallerySection";
-import { ImpactMetricsSection } from "@/components/sections/ImpactMetricsSection";
-import { PartnersMarqueeSection } from "@/components/sections/PartnersMarqueeSection";
-import { SelectedProjectsSection } from "@/components/sections/SelectedProjectsSection";
-import { PrinciplesSection } from "@/components/sections/PrinciplesSection";
-import { NetworkPulseCanvas } from "@/components/ui/NetworkPulseCanvas";
-import { LiveActivityFeed } from "@/components/sections/LiveActivityFeed";
+import { HomeHeroSection } from "@/components/sections/home/HomeHeroSection";
+import { HomePositioningSection } from "@/components/sections/home/HomePositioningSection";
+import { HomePillarsSection } from "@/components/sections/home/HomePillarsSection";
+import { HomeWhySection } from "@/components/sections/home/HomeWhySection";
+import { HomeCapabilitiesSection } from "@/components/sections/home/HomeCapabilitiesSection";
+import { HomeImpactSection } from "@/components/sections/home/HomeImpactSection";
+import { HomeExperiencesSection } from "@/components/sections/home/HomeExperiencesSection";
+import { HomeEcosystemSection } from "@/components/sections/home/HomeEcosystemSection";
+import { PreFooterHorizonCTA } from "@/components/sections/PreFooterHorizonCTA";
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero Section (PRESERVED UNTOUCHED) */}
-      <HeroSection
-        variant="ocean"
-        eyebrow="OCEBA LABS"
-        title="Building intelligent business solutions and decentralized infrastructure."
-        description="Oceba Labs helps businesses automate operations, build digital products and grow in the Web3 ecosystem through technology, infrastructure and strategic execution."
-        primaryAction={{
-          label: "Let's Talk",
-          href: "/contact",
-          iconRight: <ArrowUpRight className="h-4 w-4" />,
-        }}
-        secondaryAction={{
-          label: "Explore Divisions",
-          href: "/#divisions",
-          iconRight: <ArrowRight className="h-4 w-4" />,
-        }}
-      />
+      {/* Section 02: Cinematic Hero */}
+      <HomeHeroSection />
 
-      {/* 2. Web2 & Web3 Divisions with 3D Mouse Tilt & Topology Canvas */}
-      <section
-        id="divisions"
-        aria-labelledby="divisions-heading"
-        className="py-24 sm:py-32 lg:py-36 bg-[#10110F]"
-      >
-        <Container>
-          <MotionReveal>
-            <SectionHeading
-              titleId="divisions-heading"
-              eyebrow="DIVISIONS"
-              title="Two specialized practices, one company"
-              description="Oceba Labs delivers practical Web2 business solutions and decentralized Web3 infrastructure through dedicated, complementary teams."
-            />
-          </MotionReveal>
+      {/* Section 03: Introduction / Positioning */}
+      <HomePositioningSection />
 
-          <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
-            {DIVISIONS.map((division, index) => (
-              <MotionReveal key={division.id} delay={index * 0.08}>
-                <DivisionCard division={division} className="h-full" />
-              </MotionReveal>
-            ))}
-          </div>
+      {/* Section 04: Our Technology Pillars (Web2, AI, Web3) */}
+      <HomePillarsSection />
 
-          {/* Interactive Topology Mesh */}
-          <div className="mt-14">
-            <MotionReveal delay={0.2}>
-              <NetworkPulseCanvas />
-            </MotionReveal>
-          </div>
-        </Container>
-      </section>
+      {/* Section 05: Why Oceba Labs */}
+      <HomeWhySection />
 
-      {/* 3. Event Gallery (Contrasting White Editorial Section) */}
-      <EventGallerySection />
+      {/* Section 06: Capabilities / What We Build */}
+      <HomeCapabilitiesSection />
 
-      {/* 4. Impact & Success Metrics Section */}
-      <ImpactMetricsSection />
+      {/* Section 07: Impact / Metrics */}
+      <HomeImpactSection />
 
-      {/* 5. Live Activity Feed & Operational Telemetry (High-Trust Enterprise Stream) */}
-      <LiveActivityFeed />
+      {/* Section 08: Selected Work / Experiences */}
+      <HomeExperiencesSection />
 
-      {/* 6. Trusted Partners & Ecosystem Section */}
-      <PartnersMarqueeSection />
+      {/* Section 09: Our Ecosystem */}
+      <HomeEcosystemSection />
 
-      <div className="ocean-hairline" aria-hidden="true" />
-
-      {/* 7. Selected Projects Showcase */}
-      <SelectedProjectsSection />
-
-      <div className="ocean-hairline" aria-hidden="true" />
-
-      {/* 8. Our Principles Section (Refined Foundation) */}
-      <PrinciplesSection />
-
-      {/* 9. Final CTA Section */}
-      <CTASection
-        eyebrow="START A CONVERSATION"
-        title="Have an idea worth building?"
-        description="Whether you are improving business operations or building a Web3 product, let's discuss how we can bring your next idea to life."
-        primaryLabel="Start a Project"
+      {/* Section 10: Final CTA */}
+      <PreFooterHorizonCTA
+        eyebrow="HAVE SOMETHING IN MIND?"
+        leadLine=""
+        headline="Let's build what's next."
+        description="Have an idea, a challenge or a vision for your business? Let's explore what we can create together."
+        primaryLabel="Start a Conversation"
         primaryHref="/contact"
-        secondaryLabel="View Our Work"
-        secondaryHref="/projects"
+        secondaryLabel="Explore Our Services"
+        secondaryHref="/#pillars"
       />
     </>
   );
